@@ -1,0 +1,54 @@
+.shell{width:720px;display:grid;gap:12px}
+.hud{display:flex;align-items:center;justify-content:space-between}
+.left{display:flex;gap:8px;align-items:center}
+.icon{background:var(--card);color:var(--fg);border:1px solid #2a2a2a;border-radius:8px;padding:8px 10px;cursor:pointer}
+.gameArea{display:flex;gap:16px;align-items:flex-start}
+.stage{background:var(--card);padding:12px;border-radius:12px;display:grid;place-items:center;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.badgeCanvas{width:160px;height:500px;background:var(--card);border:1px solid #2a2a2a;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.overlay{position:absolute;inset:12px;pointer-events:none}
+.confetti{position:absolute;inset:12px;pointer-events:none;border-radius:8px}
+.graffiti{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stage{z-index:1}
+.ring{position:absolute;left:20px;top:18px;width:56px;height:56px;pointer-events:none}
+.ring .bg{fill:none;stroke:#2a2a2a;stroke-width:4}
+.ring .fg{fill:none;stroke:var(--accent);stroke-width:4;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--muted);font-size:7px;font-weight:600;dominant-baseline:middle}
+.toasts{position:absolute;left:16px;top:86px;display:grid;gap:8px}
+.toast{background:rgba(0,0,0,.6);border:1px solid #2a2a2a;color:var(--fg);padding:8px 10px;border-radius:8px;font-size:12px}
+.floatLayer{position:absolute;inset:0;pointer-events:none}
+.float{position:absolute;color:#eaeaea;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);opacity:1;transition:transform .4s ease,opacity .4s ease;will-change:transform,opacity}
+.modal,.settings,.end{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45)}
+.card{background:var(--card);border:1px solid #2a2a2a;color:var(--fg);border-radius:12px}
+.card.modal{padding:20px;width:320px;text-align:center;display:grid;gap:10px}
+.card.settings{padding:16px;width:280px;display:grid;gap:10px}
+.card.end{padding:18px;width:260px;text-align:center}
+.primary{background:var(--accent);color:#0b0b0b;border:none;border-radius:8px;padding:10px 14px;cursor:pointer}
+.secondary{background:#232323;color:var(--fg);border:1px solid #2a2a2a;border-radius:8px;padding:8px 12px;cursor:pointer}
+.banner{position:fixed;left:50%;transform:translateX(-50%);top:16px;background:rgba(0,0,0,.6);border:1px solid #2a2a2a;color:var(--fg);padding:8px 12px;border-radius:999px;display:flex;align-items:center;gap:10px}
+.dpad{display:grid;justify-items:center;gap:6px;margin-top:12px}
+.dpad .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dpad button{background:#232323;color:var(--fg);border:1px solid #2a2a2a;border-radius:8px;width:48px;height:40px}
+
+@keyframes tagFly{0%{transform:translate(var(--x),var(--y)) rotate(0deg);opacity:.9}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) rotate(360deg);opacity:0}}
+.tag{position:absolute;font-weight:800;font-size:18px;mix-blend-mode:screen;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+
+/* Sparkles */
+.spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;background:currentColor;box-shadow:0 0 10px currentColor, 0 0 18px currentColor;opacity:.95}
+@keyframes sparkleFly{0%{transform:translate(var(--x),var(--y)) scale(0.6) rotate(0turn); opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(0) rotate(1turn); opacity:0}}
+
+/* Badge Canvas */
+.badgeTitle{font-size:16px;font-weight:700;color:var(--fg);text-align:center;margin-bottom:16px;letter-spacing:0.5px}
+.badgeItem{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px;border-radius:12px;transition:all .4s ease;position:relative;overflow:hidden}
+.badgeItem.unlocked{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);transform:scale(1.02);box-shadow:0 4px 20px rgba(255,255,255,.1)}
+.badgeItem.unlocked::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);animation:shimmer 2s infinite}
+.badgeItem.locked{opacity:.3;filter:grayscale(1)}
+.badgeIcon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;border:3px solid;transition:all .4s ease;position:relative}
+.badgeIcon.bronze{background:linear-gradient(135deg,#cd7f32,#b8860b);border-color:#8b5a2b;color:#fff;box-shadow:0 6px 20px rgba(205,127,50,.5),inset 0 2px 4px rgba(255,255,255,.2)}
+.badgeIcon.silver{background:linear-gradient(135deg,#e6e6e6,#c0c0c0);border-color:#808080;color:#333;box-shadow:0 6px 20px rgba(192,192,192,.5),inset 0 2px 4px rgba(255,255,255,.3)}
+.badgeIcon.gold{background:linear-gradient(135deg,#ffd700,#ffb347);border-color:#b8860b;color:#333;box-shadow:0 6px 20px rgba(255,215,0,.6),inset 0 2px 4px rgba(255,255,255,.3)}
+.badgeIcon.diamond{background:linear-gradient(135deg,#e0f6ff,#87ceeb,#4682b4);border-color:#4169e1;color:#191970;box-shadow:0 6px 25px rgba(135,206,235,.7),inset 0 2px 6px rgba(255,255,255,.4)}
+.badgeIcon.locked{background:#2a2a2a;border-color:#444;color:#666;box-shadow:none}
+.badgeText{font-size:13px;color:var(--fg);text-align:center;line-height:1.3;font-weight:500}
+.badgeText .score{font-weight:700;color:var(--accent);display:block;margin-top:2px}
+@keyframes shimmer{0%{left:-100%}100%{left:100%}}
+

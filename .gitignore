@@ -1,0 +1,8 @@
+# Node
+modern/node_modules
+modern/dist
+# macOS
+.DS_Store
+# Terraform
+infra/.terraform/
+.terraform.lock.hcl
